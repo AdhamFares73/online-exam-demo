@@ -1,7 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { InputComponent } from '../../../../shared/components/Input/Input.component';
 import { ButtonComponent } from '../../../../shared/components/button/button.component';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { AuthService } from '../../service/auth.service';
 import { environment } from '../../../../../environments/environment';
@@ -34,6 +34,7 @@ export class ForgetPasswordComponent {
   private readonly authService = inject(AuthService);
   private readonly fb = inject(FormBuilder);
   private readonly messageService = inject(MessageService);
+  private readonly router = inject(Router);
   private readonly redirect = environment.frontendUrl;
   private readonly submit$ = new Subject<forgetPasswordRequest>();
 
@@ -60,6 +61,13 @@ export class ForgetPasswordComponent {
               detail: 'A Reset Link Has Been Sent To Your Email',
             });
           }
+          setTimeout(() => {
+            this.router.navigate(['/auth/verify-reset-code'], {
+              state: {
+                email: this.emailControl.value,
+              },
+            });
+          }, 3000);
         }),
         catchError((error: HttpErrorResponse) => {
           const errorMessage =
