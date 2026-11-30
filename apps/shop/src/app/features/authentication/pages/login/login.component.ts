@@ -63,7 +63,6 @@ export class LoginComponent {
               summary: 'Success',
               detail: ' You Have Successfully Logged In.',
             });
-            console.log(state.data);
 
             this.authService.saveDataStoreInLocalStorage(
               state.data.payload.token,

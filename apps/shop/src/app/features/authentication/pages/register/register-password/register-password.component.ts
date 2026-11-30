@@ -17,7 +17,6 @@ export class RegisterPasswordComponent {
     this.passwordForm.markAllAsTouched();
     if (this.passwordForm.invalid) return;
     this.nextStep.emit();
-    console.log(this.passwordForm.value);
   }
   getErrorMessage(field: string): string {
     const control = this.passwordForm.get(field);

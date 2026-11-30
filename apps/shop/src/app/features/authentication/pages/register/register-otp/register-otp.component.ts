@@ -77,8 +77,6 @@ export class RegisterOtpComponent implements OnInit, OnDestroy {
           }
         }),
         catchError((error: HttpErrorResponse) => {
-          console.log(error);
-
           const errorMessage =
             error.error?.message ?? 'Something went wrong. Please try again.';
 
