@@ -25,7 +25,6 @@ export class RegisterInfoComponent {
     this.infoForm.markAllAsTouched();
     if (this.infoForm.invalid) return;
     this.nextStep.emit();
-    console.log(this.infoForm.value);
   }
   getErrorMessage(field: string): string {
     const control = this.infoForm.get(field);
