@@ -1,26 +1,38 @@
+<p-toast />
+@let current = this.state();
 <div class="login">
   <h2 class="login-header">Login</h2>
 
   <div class="login-body">
-    <form>
+    <form [formGroup]="loginForm" (ngSubmit)="submit()">
       <app-input
         forId="username"
         type="text"
         placeholder="Enter Username"
         labelName="Username"
+        formControlName="username"
+        [errorMessage]="getErrorMessage('username')"
       />
       <app-input
         forId="password"
         type="password"
         placeholder="Enter password"
         labelName="Password"
+        formControlName="password"
+        [errorMessage]="getErrorMessage('password')"
       />
 
       <div class="forget-password">
         <a routerLink="/auth/forget-password">Forget Your Psasword?</a>
       </div>
+
       <div class="footer">
-        <app-button [value]="'Login'" bgColor="#155dfc" />
+        <app-button
+          [value]="'Login'"
+          [bgColor]="loginForm.invalid ? '#1B449E' : '#155dfc'"
+          [showSpinner]="current.status === 'loading' ? true : false"
+          [isDisabled]="loginForm.invalid"
+        />
         <div class="footer-register">
           <p class="register">
             Don’t have an account?

@@ -3,11 +3,12 @@
   "version": "0.0.0",
   "license": "MIT",
   "scripts": {
-    "start": "npx nx serve shop"
+    "start": "npx nx serve shop --open --port=4200"
   },
   "private": true,
   "dependencies": {
     "@angular-devkit/build-angular": "~22.2.0",
+    "@angular/animations": "^17.3.12",
     "@angular/common": "~22.2.0",
     "@angular/compiler": "~22.2.0",
     "@angular/core": "~22.2.0",
