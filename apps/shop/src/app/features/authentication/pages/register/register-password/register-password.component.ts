@@ -1,7 +1,7 @@
 import { Component, Input, output } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
-import { InputComponent } from '../../../../shared/components/Input/Input.component';
-import { ButtonComponent } from '../../../../shared/components/button/button.component';
+import { InputComponent } from '../../../../../shared/components/Input/Input.component';
+import { ButtonComponent } from '../../../../../shared/components/button/button.component';
 
 @Component({
   selector: 'app-register-password',

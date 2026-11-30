@@ -5,10 +5,10 @@ import { RegisterOtpComponent } from './register-otp/register-otp.component';
 import { RegisterInfoComponent } from './register-info/register-info.component';
 import { RegisterPasswordComponent } from './register-password/register-password.component';
 import { RegisterProgressComponent } from './register-progress/register-progress.component';
-import { passwordMatchValidator } from '../model/password-match.validator';
+import { passwordMatchValidator } from '../../model/password-match.validator';
 import { catchError, exhaustMap, map, of, startWith, Subject, tap } from 'rxjs';
-import { AuthService } from '../service/auth.service';
-import { RegisterRequest, RegisterState } from '../model/auth.model';
+import { AuthService } from '../../service/auth.service';
+import { RegisterRequest, RegisterState } from '../../model/auth.model';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
 import { RippleModule } from 'primeng/ripple';
@@ -73,7 +73,7 @@ export class RegisterComponent {
   );
   private readonly registerState$ = this.submit$.pipe(
     exhaustMap((register) =>
-      this.authService.ConfirmRegisteration(register).pipe(
+      this.authService.confirmRegistration(register).pipe(
         map((response): RegisterState => ({
           status: 'success',
           data: response,

@@ -1,8 +1,8 @@
 import { Component, Input, output } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
-import { InputComponent } from '../../../../shared/components/Input/Input.component';
-import { ButtonComponent } from '../../../../shared/components/button/button.component';
-import { EgyFlagComponent } from '../../../../shared/icons/egy-flag/egy-flag.component';
+import { InputComponent } from '../../../../../shared/components/Input/Input.component';
+import { ButtonComponent } from '../../../../../shared/components/button/button.component';
+import { EgyFlagComponent } from '../../../../../shared/icons/egy-flag/egy-flag.component';
 import { LucideChevronsUpDown } from '@lucide/angular';
 
 @Component({

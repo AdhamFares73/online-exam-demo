@@ -1,10 +1,10 @@
 import { Component, inject, Input, output } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
-import { InputComponent } from '../../../../shared/components/Input/Input.component';
-import { ButtonComponent } from '../../../../shared/components/button/button.component';
-import { AuthService } from '../../service/auth.service';
+import { InputComponent } from '../../../../../shared/components/Input/Input.component';
+import { ButtonComponent } from '../../../../../shared/components/button/button.component';
+import { AuthService } from '../../../service/auth.service';
 import { catchError, exhaustMap, map, of, startWith, Subject, tap } from 'rxjs';
-import { AuthState } from '../../model/auth.model';
+import { AuthState } from '../../../model/auth.model';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';

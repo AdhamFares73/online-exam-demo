@@ -1,3 +1,12 @@
+export interface LoginRequest {
+  username: string;
+  password: string;
+}
+export interface LoginResponse {
+  status: boolean;
+  code: number;
+  payload: RegisterResponse;
+}
 export interface SendEmailVerificationRequest {
   email: string;
 }
@@ -50,6 +59,26 @@ export interface ApiResponse {
   message: string;
 }
 
+export interface forgetPasswordRequest {
+  email: string;
+  redirectUrl?: string;
+}
+
+export interface forgetPasswordResponse {
+  message: string;
+  resetToken: string;
+}
+
+export interface resetPasswordRequest {
+  token: string;
+  newPassword: string;
+  confirmPassword: string;
+}
+
+export interface resetPasswordResponse {
+  message: string;
+}
+
 export type AuthState =
   | { status: 'idle' }
   | { status: 'loading' }
@@ -66,4 +95,22 @@ export type RegisterState =
   | { status: 'idle' }
   | { status: 'loading' }
   | { status: 'success'; data: RegisterResponse }
+  | { status: 'error'; message: string };
+
+export type LoginState =
+  | { status: 'idle' }
+  | { status: 'loading' }
+  | { status: 'success'; data: LoginResponse }
+  | { status: 'error'; message: string };
+
+export type ForgetPasswordState =
+  | { status: 'idle' }
+  | { status: 'loading' }
+  | { status: 'success'; data: forgetPasswordResponse }
+  | { status: 'error'; message: string };
+
+export type ResetPasswordState =
+  | { status: 'idle' }
+  | { status: 'loading' }
+  | { status: 'success'; data: resetPasswordResponse }
   | { status: 'error'; message: string };

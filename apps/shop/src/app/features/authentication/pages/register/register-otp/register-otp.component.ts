@@ -9,10 +9,10 @@ import {
 } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { InputOtpModule } from 'primeng/inputotp';
-import { ButtonComponent } from '../../../../shared/components/button/button.component';
+import { ButtonComponent } from '../../../../../shared/components/button/button.component';
 import { catchError, exhaustMap, map, of, startWith, Subject, tap } from 'rxjs';
-import { ConfirmOtpRequest, OtpState } from '../../model/auth.model';
-import { AuthService } from '../../service/auth.service';
+import { ConfirmOtpRequest, OtpState } from '../../../model/auth.model';
+import { AuthService } from '../../../service/auth.service';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { MessageService } from 'primeng/api';
 import { ToastModule } from 'primeng/toast';
@@ -66,7 +66,7 @@ export class RegisterOtpComponent implements OnInit, OnDestroy {
 
   private readonly otpState$ = this.submit$.pipe(
     exhaustMap(({ email, code }) =>
-      this.authService.ConfirmOtpVerification({ email, code }).pipe(
+      this.authService.confirmOtpVerification({ email, code }).pipe(
         map((response): OtpState => ({
           status: 'success',
           data: response,

@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "license": "MIT",
   "scripts": {
-    "start": "npx nx serve shop"
+    "start": "npx nx serve shop --open --port=4200"
   },
   "private": true,
   "dependencies": {
