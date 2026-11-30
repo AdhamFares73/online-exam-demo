@@ -1,0 +1,93 @@
+<aside
+  class="flex h-screen w-90 shrink-0 flex-col bg-blue-50 py-10 px-6 md:w-80"
+>
+  <!-- Brand -->
+  <div class="mb-8">
+    <app-elevate-logo />
+
+    <div class="mt-1 flex items-center gap-2">
+      <app-folder-code />
+      <p class="text-xl font-semibold text-blue-600">Exam App</p>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="flex flex-col gap-2.5">
+    @for (item of menuItems; track item.route) {
+      <a
+        [routerLink]="item.route"
+        routerLinkActive="border border-blue-500 bg-blue-100 text-blue-600"
+        [routerLinkActiveOptions]="{ exact: true }"
+        class="flex items-center gap-2.5 border px-2 py-2 text-[16px] text-[#6B7280] transition-colors hover:bg-[#DFEAFF] hover:text-[#165DFF]"
+      >
+        <svg [lucideIcon]="item.icon"></svg>
+
+        <span>{{ item.label }}</span>
+      </a>
+    }
+  </nav>
+
+  <!-- User Profile -->
+  @if (user() !== null) {
+    <div class="relative mt-auto">
+      <div class="flex h-14 w-full items-center gap-3">
+        <!-- Avatar -->
+        <img
+          [src]="user()?.profilePhoto || 'assets/profile.jpg'"
+          alt="User avatar"
+          class="h-14 w-14 shrink-0 object-cover"
+        />
+
+        <!-- User Info -->
+        <div class="min-w-0 flex-1">
+          <p class="truncate text-base font-medium leading-5 text-blue-500">
+            {{ user()?.firstName }}
+          </p>
+
+          <p class="truncate text-sm font-normal leading-4 text-gray-500">
+            {{ user()?.email }}
+          </p>
+        </div>
+
+        <!-- Dropdown Trigger -->
+        <button
+          type="button"
+          (click)="toggleProfileMenu()"
+          class="flex h-8 w-6 shrink-0 items-center justify-center rounded-md text-[#778397] transition-colors hover:bg-[#DFEAFF] hover:text-[#165DFF] hover:cursor-pointer"
+          aria-label="Open profile menu"
+          [attr.aria-expanded]="isProfileMenuOpen()"
+        >
+          <svg lucideEllipsisVertical></svg>
+        </button>
+      </div>
+
+      <!-- Dropdown Menu -->
+      @if (isProfileMenuOpen()) {
+        <div
+          class="absolute bottom-full right-0 z-50 mb-3 w-full min-w-50 overflow-hidden border border-gray-100 bg-white shadow-[0_4px_20px_rgba(0,0,0,0.10)]"
+        >
+          <!-- Account -->
+          @for (dropdown of dropdownItems; track dropdown.route) {
+            <a
+              [routerLink]="dropdown.route"
+              (click)="closeProfileMenu()"
+              class="flex h-13 items-center gap-3 border-b border-gray-100 px-4 text-gray-800 transition-colors hover:bg-gray-50"
+              [class.text-red-600]="dropdown.label === 'Logout'"
+            >
+              <svg
+                [lucideIcon]="dropdown.icon"
+                [color]="dropdown.label === 'Logout' ? '#DC2626' : '#6B7280'"
+              ></svg>
+
+              <span class="text-sm">{{ dropdown.label }}</span>
+            </a>
+          }
+        </div>
+      }
+    </div>
+  } @else {
+    <div class="relative mt-auto">
+      <app-skeleton />
+    </div>
+  }
+</aside>

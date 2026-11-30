@@ -1,0 +1,22 @@
+<header
+  class="flex h-12 shrink-0 items-center border-b border-gray-100 bg-white px-3"
+>
+  <nav class="flex items-center gap-2 text-[10px]">
+    @for (item of breadcrumbs(); track item.url; let last = $last) {
+      @if (!last) {
+        <a
+          [routerLink]="item.url"
+          class="text-gray-400 transition-colors hover:text-[#165DFF]"
+        >
+          {{ item.label }}
+        </a>
+
+        <span class="text-gray-300">/</span>
+      } @else {
+        <span class="font-medium text-[#64748B]">
+          {{ item.label }}
+        </span>
+      }
+    }
+  </nav>
+</header>

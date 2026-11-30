@@ -68,41 +68,22 @@ export const appRoutes: Route[] = [
         (m) => m.MainLayoutComponent,
       ),
     children: [
+      { path: '', redirectTo: 'diplomas', pathMatch: 'full' },
       {
-        path: '',
-        redirectTo: 'diploma',
-        pathMatch: 'full',
-      },
-      {
-        path: 'diploma',
+        path: 'diplomas',
+        data: { breadcrumb: 'Diplomas' },
         loadComponent: () =>
           import('./features/diplomas/diplomas.component').then(
             (m) => m.DiplomasComponent,
           ),
       },
       // {
-      //   path: 'users',
+      //   path: 'account-settings',
+      //   data: { breadcrumb: 'Account Settings' },
       //   loadComponent: () =>
-      //     import('./features/dashboard/users/users.component').then((m) => m.UsersComponent),
-      // },
-      // {
-      //   path: 'products',
-      //   loadComponent: () =>
-      //     import('./features/dashboard/products/products.component').then(
-      //       (m) => m.ProductsComponent,
+      //     import('./features/account-settings/account-settings.component').then(
+      //       (m) => m.AccountSettingsComponent,
       //     ),
-      // },
-      // {
-      //   path: 'settings',
-      //   children: [
-      //     {
-      //       path: 'update-user',
-      //       loadComponent: () =>
-      //         import('./features/dashboard/settings/update-user/update-user.component').then(
-      //           (m) => m.UpdateUserComponent,
-      //         ),
-      //     },
-      //   ],
       // },
     ],
   },

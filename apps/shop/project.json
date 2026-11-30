@@ -19,7 +19,8 @@
           {
             "glob": "**/*",
             "input": "apps/shop/public"
-          }
+          },
+          "apps/shop/src/assets"
         ],
         "styles": [
           "apps/shop/src/styles.css",

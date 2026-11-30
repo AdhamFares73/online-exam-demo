@@ -1,3 +1,15 @@
-<p>
-  main-layout works!
-</p>
+<div class="flex min-h-screen bg-[#F8FAFC]">
+  <!-- Shared Sidebar -->
+  <app-sidebar />
+
+  <!-- Main Content -->
+  <main class="flex min-w-0 flex-1 flex-col">
+    <!-- Shared Breadcrumbs -->
+    <app-breadcrumb />
+
+    <!-- Current Page -->
+    <section class="flex-1 p-3">
+      <router-outlet />
+    </section>
+  </main>
+</div>
