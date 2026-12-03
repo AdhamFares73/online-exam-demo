@@ -24,6 +24,7 @@
         ],
         "styles": [
           "apps/shop/src/styles.css",
+          "apps/shop/src/styles/shared-style.css",
           "node_modules/primeng/resources/themes/lara-light-blue/theme.css",
           "node_modules/primeng/resources/primeng.min.css"
         ],

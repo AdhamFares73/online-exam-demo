@@ -1,0 +1,70 @@
+<article
+  class="group relative flex flex-col gap-4 border border-transparent bg-blue-50 p-4 transition-all duration-300 hover:border-dashed hover:border-[#B8D7F5] sm:flex-row sm:gap-4 sm:p-4"
+>
+  <div
+    class="flex h-25 w-25 shrink-0 items-center justify-center border border-blue-300 bg-blue-100 p-3"
+  >
+    <img
+      [src]="exam().image"
+      [alt]="exam().title + ' logo'"
+      class="h-full w-full object-contain"
+    />
+  </div>
+
+  <div class="flex min-w-0 flex-1 flex-col gap-2">
+    <div
+      class="flex flex-col justify-between gap-2 sm:flex-row sm:items-center"
+    >
+      <h2 class="text-xl font-semibold text-blue-600">
+        {{ exam().title }}
+      </h2>
+
+      <div class="flex flex-wrap items-center gap-4 text-sm text-gray-800">
+        <span class="flex items-center gap-1 whitespace-nowrap">
+          <svg lucideCircleQuestionMark [size]="16"></svg>
+
+          {{ exam().questionsCount }} Questions
+        </span>
+
+        <span class="flex items-center gap-1 whitespace-nowrap">
+          <svg lucideTimer [size]="16"></svg>
+
+          {{ exam().duration }} minutes
+        </span>
+      </div>
+    </div>
+
+    <div>
+      <p
+        class="text-sm text-gray-500"
+        [class.line-clamp-4]="
+          !isExpanded() && exam().description.split(' ').length > 100
+        "
+      >
+        {{ exam().description }}
+      </p>
+
+      @if (exam().description.split(' ').length > 100) {
+        <button
+          type="button"
+          class="text-sm text-blue-600 hover:text-blue-700"
+          (click)="isExpanded.set(!isExpanded())"
+        >
+          {{ isExpanded() ? 'See Less' : 'See More' }}
+        </button>
+      }
+    </div>
+    <div
+      class="absolute right-4 bottom-4 flex items-center justify-end gap-3 sm:bottom-4"
+    >
+      <a
+        [routerLink]="['/exams', exam().id]"
+        class="inline-flex items-center gap-2 bg-[#2463EB] px-5 py-2 text-sm font-semibold text-white opacity-0 translate-x-2 transition-all duration-300 hover:bg-[#174FC5] group-hover:translate-x-0 group-hover:opacity-100 group-focus-within:translate-x-0 group-focus-within:opacity-100"
+        [attr.aria-label]="'Start ' + exam().title"
+      >
+        START
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+</article>

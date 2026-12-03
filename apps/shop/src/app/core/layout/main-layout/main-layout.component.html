@@ -1,14 +1,10 @@
-<div class="flex min-h-screen bg-[#F8FAFC]">
-  <!-- Shared Sidebar -->
-  <app-sidebar />
+<div class="flex h-screen overflow-hidden bg-[#F8FAFC]">
+  <app-sidebar class="sticky top-0 z-40 h-screen w-70 shrink-0" />
 
-  <!-- Main Content -->
-  <main class="flex min-w-0 flex-1 flex-col">
-    <!-- Shared Breadcrumbs -->
-    <app-breadcrumb />
+  <main class="flex h-screen min-w-0 flex-1 flex-col overflow-hidden gap-6">
+    <app-breadcrumb class="sticky top-0 z-30 shrink-0" />
 
-    <!-- Current Page -->
-    <section class="flex-1 p-3">
+    <section class="min-h-0 flex-1 overflow-y-auto p-3 pb-0">
       <router-outlet />
     </section>
   </main>

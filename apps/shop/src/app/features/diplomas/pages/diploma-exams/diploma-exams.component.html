@@ -1,0 +1,37 @@
+@let diplomas = this.state();
+
+<div class="flex min-h-full flex-col gap-6">
+  <app-header [data]="data()"></app-header>
+  @switch (diplomas.status) {
+    @case ('idle') {
+      <div class="mt-3">
+        <p class="text-center text-sm text-gray-500">
+          No diplomas available at the moment.
+        </p>
+      </div>
+    }
+    @case ('success') {
+      <div
+        class="grid grid-cols-1 gap-4 sm:grid-cols-1 lg:grid-cols-1 bg-white shadow-md p-6"
+      >
+        @for (exam of diplomas.data.payload.diploma.exams; track exam.id) {
+          <app-diploma-exam-card [exam]="exam" />
+        } @empty {
+          <div class="mt-3">
+            <p class="text-center text-sm text-gray-500">
+              No Exams available for this diploma at the moment.
+            </p>
+          </div>
+        }
+      </div>
+    }
+    @case ('loading') {
+      <div class="flex items-center justify-center p-4">
+        <p-progressSpinner></p-progressSpinner>
+      </div>
+    }
+    @case ('error') {
+      <app-error-loader (retry)="getAllDiplomaExams()"></app-error-loader>
+    }
+  }
+</div>

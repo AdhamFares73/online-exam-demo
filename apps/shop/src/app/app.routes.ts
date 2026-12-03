@@ -71,20 +71,29 @@ export const appRoutes: Route[] = [
       { path: '', redirectTo: 'diplomas', pathMatch: 'full' },
       {
         path: 'diplomas',
-        data: { breadcrumb: 'Diplomas' },
         loadComponent: () =>
-          import('./features/diplomas/diplomas.component').then(
-            (m) => m.DiplomasComponent,
+          import('./core/pages/Diploma-layout/Diploma-layout.component').then(
+            (m) => m.DiplomaLayoutComponent,
           ),
+        data: { breadcrumb: 'Diplomas' },
+        children: [
+          {
+            path: '',
+            loadComponent: () =>
+              import('./features/diplomas/pages/all-diplomas/all-diplomas.component').then(
+                (m) => m.AllDiplomasComponent,
+              ),
+          },
+          {
+            path: ':id',
+            loadComponent: () =>
+              import('./features/diplomas/pages/diploma-exams/diploma-exams.component').then(
+                (m) => m.DiplomaExamsComponent,
+              ),
+            data: { breadcrumb: 'Exams' },
+          },
+        ],
       },
-      // {
-      //   path: 'account-settings',
-      //   data: { breadcrumb: 'Account Settings' },
-      //   loadComponent: () =>
-      //     import('./features/account-settings/account-settings.component').then(
-      //       (m) => m.AccountSettingsComponent,
-      //     ),
-      // },
     ],
   },
 ];

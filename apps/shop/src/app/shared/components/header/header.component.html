@@ -1,0 +1,22 @@
+<header class="flex w-full items-stretch gap-2">
+  <!-- Back Button -->
+  @if (data.backButton) {
+    <button
+      type="button"
+      [routerLink]="data.router"
+      class="flex h-16 w-8 shrink-0 items-center justify-center border border-blue-600 text-blue-600 bg-white hover:bg-[#EEF5FF]"
+      aria-label="Go back"
+    >
+      <svg lucideChevronLeft></svg>
+    </button>
+  }
+
+  <div
+    class="flex h-16 min-w-0 flex-1 items-center gap-4 bg-blue-600 px-4 text-white"
+  >
+    <!-- Book Icon -->
+    <svg [lucideIcon]="data.icon" [strokeWidth]="1.5" class="w-11 h-11"></svg>
+
+    <h1 class="truncate text-3xl font-semibold">{{ data.title }}</h1>
+  </div>
+</header>

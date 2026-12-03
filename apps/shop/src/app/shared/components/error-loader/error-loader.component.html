@@ -1,0 +1,26 @@
+<div
+  class="flex flex-col mt-5 items-center justify-center rounded-2xl border border-red-100 bg-red-50/50 px-6 py-12 text-center"
+>
+  <div
+    class="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-red-100 text-red-500"
+  >
+    <svg lucideCloudOff></svg>
+  </div>
+
+  <h3 class="mb-2 text-lg font-semibold text-gray-800">
+    Failed to load diplomas
+  </h3>
+
+  <p class="mb-5 max-w-sm text-sm leading-6 text-gray-500">
+    Something went wrong while loading the diplomas. Please try again.
+  </p>
+
+  <button
+    type="button"
+    class="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-blue-700 focus:outline-none focus:ring-4 focus:ring-blue-200"
+    (click)="load()"
+  >
+    <i class="pi pi-refresh"></i>
+    Try Again
+  </button>
+</div>
